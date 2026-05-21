@@ -13,6 +13,9 @@ public interface UsersRespository extends JpaRepository<Users, Long> {
     @org.springframework.data.jpa.repository.Query("select U.id from Users U where U.email = :email")
     public Long checkByEmail(@Param("email") String email);
 
-    @Query("select U.role from Users U where U.email=:username")
-    Object validateCredentials(@Param("username") String username ,@Param("password") String password);
+    @Query("select U from Users U where U.email=:username")
+    Users findByEmail(@Param("username") String username);
+
+    @Query("select case when count(U) > 0 then true else false end from Users U where U.email=:email")
+    boolean existsByEmail(@Param("email") String email);
 }
